@@ -1,0 +1,52 @@
+---
+title: "Schedule Sales Appointments and Convert Leads"
+description: "The Appointment Calendar shows rep availability within a lead's territory and converts leads to opportunities with a scheduled appointment in one step."
+---
+
+The Appointment Calendar is a Lightning component placed on the Lead record page. It queries the availability of reps assigned to the lead's territory and lets you book a sales appointment and convert the lead in a single action. When you click **Confirm**, Kestrel handles the full conversion — creating the Opportunity, Contact, Account, and calendar Event — without you leaving the Lead record.
+
+## How availability works
+
+Kestrel builds the calendar by working through several layers of configuration:
+
+1. It reads the `Territory__c` field on the Lead to identify which territory the lead belongs to.
+2. It retrieves all Territory Assignments for that territory where both a **User** and **Work Hours** are set. Assignments without a User or without Work Hours are excluded.
+3. For each qualifying rep, it reads their Work Hours lines to find the days of the week they work and the time windows for each day.
+4. It generates available time slots within each work window, advancing by the configured appointment duration.
+5. It checks each candidate slot against the rep's existing Salesforce Events. Any slot that overlaps an existing event is excluded from the calendar.
+6. The available date range starts from today and extends forward by the number of days set in the `crm_sales_window` Kestrel Config setting (default: 90 days).
+7. Slot duration is taken from the `crm_sales_duration` Kestrel Config setting, or overridden per-rep using the `Sales_Appointment_Duration__c` field on the User record. The duration value is in minutes.
+
+## Converting a lead
+
+<Steps>
+  <Step title="Open the Lead record">
+    Open a Lead record that has a Territory assigned. The Appointment Calendar loads automatically and displays available dates.
+  </Step>
+  <Step title="Select a date">
+    Click a highlighted date on the calendar. The right panel shows the available time slots for that date, grouped by rep name.
+  </Step>
+  <Step title="Select a time slot">
+    Click a time slot card to select it. The selected slot is highlighted. You must select a slot before proceeding.
+  </Step>
+  <Step title="Proceed to confirmation">
+    Click **Next**. Kestrel displays a confirmation screen showing the selected date, time, rep name, and the lead's mailing address.
+  </Step>
+  <Step title="Confirm the appointment">
+    Click **Confirm**. Kestrel converts the Lead to an Opportunity, Contact, and Account; creates a calendar Event linked to the Opportunity; and assigns the Event to the selected rep. After conversion, you are navigated to the new Event record.
+  </Step>
+</Steps>
+
+## Configuration
+
+| Setting | Where | Description |
+|---|---|---|
+| `crm_sales_window` | Kestrel Config (`Kestrel_Config__mdt`) | Number of days ahead to show available dates. Defaults to 90 if not set. |
+| `crm_sales_duration` | Kestrel Config (`Kestrel_Config__mdt`) | Default appointment duration in minutes. Used when the rep does not have a per-rep override. |
+| `Sales_Appointment_Duration__c` | User record | Per-rep override for appointment duration in minutes. Takes precedence over `crm_sales_duration` when set. |
+
+Both `crm_sales_window` and `crm_sales_duration` are scoped per Lead record type. The setting's developer name must include the Lead record type's developer name (e.g. `crm_sales_window_Residential`).
+
+<Warning>
+The lead must have a Territory assigned and the territory must have at least one active Territory Assignment with both a User and Work Hours configured. If these conditions are not met, no dates will appear in the calendar and you will not be able to proceed with conversion.
+</Warning>

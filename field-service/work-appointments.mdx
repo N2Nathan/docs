@@ -1,0 +1,86 @@
+---
+title: "Create and Schedule Work Appointments"
+description: "Work Appointments define when and where a job is performed. Learn how to create appointments from Work Orders and assign them to field resources."
+---
+
+A Work Appointment (`kestrel__Work_Appointment__c`) represents a scheduled visit for a Work Order. Each appointment has a time window and address, and can be assigned to one or more Field Resources via Work Assignments. Appointments appear as bars on the Schedule Gantt and are visible to assigned technicians in the Kestrel Mobile App.
+
+## Data model
+
+Understanding the relationship between these two objects helps when troubleshooting scheduling issues or building reports.
+
+**Work Appointment**
+
+A Work Appointment has a lookup to a parent Work Order (`kestrel__Work_Order__c`), a scheduled start and end datetime, a compound appointment address, and a status picklist. One Work Order can have many Work Appointments — for example, a multi-day job or a return visit.
+
+**Work Assignment**
+
+Work Assignment (`kestrel__Work_Assignment__c`) is the junction object linking a Work Appointment to a Field Resource. The relationship to Work Appointment is a master-detail, so deleting a Work Appointment also deletes its Work Assignments. A single Work Appointment can have multiple Work Assignments if more than one resource is needed for the job.
+
+## Creating a Work Appointment
+
+Use the **Create Work Appointment** quick action directly from a Work Order record to schedule a new appointment and assign it to a crew in a single step.
+
+<Steps>
+  <Step title="Open a Work Order record">
+    Navigate to the Work Order you want to schedule. Make sure the Work Order has a `Territory__c` value set — without it, no Field Resources will appear in the scheduler.
+  </Step>
+  <Step title="Click the Create Work Appointment quick action">
+    Click **Create Work Appointment** in the action bar at the top of the Work Order record. A panel opens showing the Work Order subject, address, and a mini Gantt chart.
+  </Step>
+  <Step title="The scheduler loads available Field Resources">
+    Kestrel queries all Territory Assignments for the Work Order's territory and displays the associated Field Resources as rows in the Gantt. Each row shows the resource's name and their working hours for the selected date.
+  </Step>
+  <Step title="Select a date and duration">
+    Use the date picker to choose the appointment date and set the duration in hours. The Gantt updates to show existing appointments for that day so you can see available time slots.
+  </Step>
+  <Step title="Click a time slot on a resource row">
+    Click on the time grid in the row for the Field Resource you want to assign. Kestrel validates that the selected slot falls within the resource's working hours and does not overlap an existing appointment. A preview bar appears to confirm your selection.
+  </Step>
+  <Step title="Click Create &amp; Schedule">
+    Click **Create &amp; Schedule**. Kestrel creates the Work Appointment with the address copied from the parent Work Order, sets the status to `Scheduled`, and creates a Work Assignment linking the appointment to the selected Field Resource.
+  </Step>
+</Steps>
+
+<Note>
+If a resource has no working hours configured for the selected date, that day's time slots are blocked and cannot be selected. Set up Work Hours on the Territory Assignment for the resource to enable scheduling on that day.
+</Note>
+
+## Appointment statuses
+
+The `kestrel__Status__c` picklist on a Work Appointment tracks where the appointment is in its lifecycle.
+
+| Status | Meaning |
+|---|---|
+| `Scheduled` | The appointment has a start and end time and is assigned to a Field Resource. This is the default status set when an appointment is created via the quick action or dragged onto the Gantt. |
+| `In Progress` | The technician has started work on the appointment, typically updated from the mobile app. |
+| `Confirmed` | The appointment has been confirmed with the customer. |
+| `Estimate` | The appointment is for an estimate visit, not a full job execution. |
+| `Emergency` | The appointment is an emergency callout. |
+
+<Tip>
+Gantt bar colors in the Schedule Gantt reflect the appointment's status. You can customize these colors using `fsm_status_*` entries in Kestrel Config. See [Schedule Gantt](/field-service/schedule-gantt) for details.
+</Tip>
+
+## Appointment address
+
+When you create a Work Appointment using the **Create Work Appointment** quick action, Kestrel automatically copies the parent Work Order's address into the appointment's `Appointment_Address__c` compound field (street, city, state, postal code, and country). You do not need to enter the address manually.
+
+If the Work Order's address changes after the appointment is created, the appointment address is not updated automatically — you will need to update it manually.
+
+## Rescheduling
+
+To move an existing appointment to a different time or resource, use the Schedule Gantt. Drag the appointment bar to a new time slot or a different resource row. Kestrel updates both the Work Assignment and the Work Appointment's scheduled start and end times. See the [Schedule Gantt](/field-service/schedule-gantt) page for full instructions.
+
+## Key fields
+
+| Field | Description |
+|---|---|
+| `kestrel__Scheduled_Start__c` | Appointment start datetime. |
+| `kestrel__Scheduled_End__c` | Appointment end datetime. |
+| `kestrel__Status__c` | Current status of the appointment (`Scheduled`, `In Progress`, `Confirmed`, `Estimate`, `Emergency`). |
+| `kestrel__Work_Order__c` | Lookup to the parent Work Order. |
+| `kestrel__Appointment_Address__Street__s` | Street component of the appointment address (part of the `Appointment_Address__c` compound field). |
+| `kestrel__Appointment_Address__City__s` | City component of the appointment address. |
+| `kestrel__Appointment_Address__StateCode__s` | State code component of the appointment address. |
+| `kestrel__Appointment_Address__PostalCode__s` | Postal code component of the appointment address. |

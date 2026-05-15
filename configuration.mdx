@@ -1,0 +1,69 @@
+---
+title: "Configure Kestrel Settings by Record Type"
+description: "Use Kestrel Config metadata to customize module behavior, field mappings, status colors, and integrations for each Salesforce record type."
+---
+
+Kestrel stores all of its runtime behavior in a Custom Metadata type called `Kestrel_Config__mdt`. Each record holds a single key-value pair that belongs to a module and is optionally scoped to a Salesforce record type. This design lets you run different configurations for residential and commercial work — or any other record types in your org — without duplicating objects or writing custom code.
+
+## Module prefixes
+
+Every configuration key begins with a module prefix. The prefix determines which part of Kestrel reads the value.
+
+| Prefix | Module |
+|--------|--------|
+| `crm_` | CRM |
+| `fsm_` | Field Service |
+| `esign_` | E-Sign |
+| `est_` | Estimating |
+| `mobile_` | Mobile |
+| `qb_` | QuickBooks |
+| `as_` | AccountingSeed |
+
+## Accessing the configuration UI
+
+Navigate to the **Kestrel Configuration** component in your Salesforce org. Select a record type from the dropdown to view and edit settings for that record type. Settings are grouped by module prefix so you can find related keys together.
+
+<Tip>
+  Global keys apply the same value across all record types. Record-type-specific keys override the global value for that record type.
+</Tip>
+
+## Key configuration options
+
+### CRM scheduling
+
+| Key | Description | Default |
+|-----|-------------|---------|
+| `crm_sales_duration` | Appointment duration in minutes for sales scheduling | `120` |
+| `crm_sales_window` | How many days out to show availability when booking a sales appointment | `90` |
+
+### Field service status colors
+
+Gantt chart status colors are controlled by keys that follow the pattern `fsm_status_<StatusName>`. The value is a pipe-delimited string with four parts:
+
+```
+bgColor|borderColor|textColor|sortOrder
+```
+
+For example, `fsm_status_Scheduled` ships with a value of `#0176d3|#014486|#ffffff|2`, which renders as a blue Gantt bar with white text. `fsm_status_Confirmed` ships with `#2e844a|#1d6330|#ffffff|3` (green).
+
+Status color records have a blank `Record_Type__c` field — they are global across all record types by design.
+
+### CRM field mappings
+
+Keys that begin with `crm_field_map_` define which Opportunity fields are copied to a new Work Order when an Opportunity is marked Closed Won. Each record's value is a pipe-delimited string:
+
+```
+OpportunityFieldApiName|WorkOrderFieldApiName|true
+```
+
+For example, a mapping record with the value `AccountId|AccountId|true` copies the Opportunity's account to the new Work Order. Set the third segment to `false` to disable a mapping without deleting the record.
+
+You can manage field mappings visually from the Kestrel Configuration component, which provides a picker for both the Opportunity and Work Order field lists.
+
+## Deploying changes
+
+When you save settings from the Kestrel Configuration component, changes are submitted as a Custom Metadata deployment via the Salesforce Metadata API.
+
+<Note>
+  Allow a few minutes for a deployment to complete before expecting updated behavior. Salesforce metadata deployments run asynchronously.
+</Note>

@@ -1,0 +1,97 @@
+---
+title: "Send Contracts for Electronic Signature with Kestrel E-Sign"
+description: "Kestrel E-Sign generates a PDF from a quote, sends a signing link to your customer, and stores the signed document back in Salesforce automatically."
+---
+
+Kestrel's E-Sign feature lets you send contracts and quotes for electronic signature without leaving Salesforce. You generate a PDF from a quote, send a unique signing link to your customer, and the signed PDF is stored back on the transaction record when signing is complete.
+
+## How it works
+
+1. You initiate an E-Sign transaction from a Quote record.
+2. Kestrel renders the quote as a PDF using the Visualforce page configured on the quote's PDF Format.
+3. A unique signing link is generated and sent to the signer by email.
+4. The signer opens the link, reviews the document, and adds their electronic signature.
+5. Kestrel generates a signed version of the PDF and stores it on the `E_Sign_Transaction__c` record.
+
+## Creating an E-Sign transaction
+
+<Steps>
+  <Step title="Open a Quote record">
+    Navigate to the Quote you want to send for signature.
+  </Step>
+  <Step title="Open the E-Sign modal">
+    Click **Send for Signature** on the Contract PDF component on the Quote record page.
+  </Step>
+  <Step title="Verify the signer details">
+    The modal pre-fills the signer name and email from the Quote's linked Contact. Confirm they are correct before proceeding.
+  </Step>
+  <Step title="Choose a signing method">
+    Select **Send a link via email** to email the signing link to your customer, or **Sign in person** to open the signing page immediately on the current device.
+  </Step>
+  <Step title="Click Send Email (or proceed in-person)">
+    For the email method, click **Send Email**. Kestrel creates an `E_Sign_Transaction__c` record, renders the quote as a PDF using the configured Visualforce page, uploads the PDF as a Salesforce file attached to the transaction, and sends the signing email to the signer's address.
+
+    For in-person signing, Kestrel generates the transaction and opens the signing page in a new browser tab immediately.
+  </Step>
+</Steps>
+
+<Note>
+The Quote must have a **PDF Format** assigned before you can send for signature. The PDF Format tells Kestrel which Visualforce page to use when rendering the document. If no PDF Format is set, the **Send for Signature** button is disabled. See [PDF Formats](/administration/pdf-formats) to configure one.
+</Note>
+
+## Signing process
+
+When the signing email is delivered, your customer receives a link valid for 7 days. The signing experience works as follows:
+
+- The customer clicks the link and is taken to the Kestrel signing page hosted on a Salesforce Experience Site.
+- The page displays the PDF document for review.
+- The customer enters their name and draws or types their electronic signature.
+- After submitting, Kestrel records the signature, the signed date, and the signer's IP address on the transaction.
+- Kestrel then generates a signed version of the PDF — with the signature block included — and attaches it to the `E_Sign_Transaction__c` record.
+
+## Transaction statuses
+
+| Status | Meaning |
+|---|---|
+| `Pending` | Transaction created and signing link generated, but the email has not yet been sent. |
+| `Sent` | Signing email delivered to the customer. |
+| `Viewed` | Customer has opened the signing link and loaded the document. |
+| `Signed` | Customer has submitted their signature. |
+| `Expired` | The signing link passed its expiration date before the document was signed. |
+| `Voided` | The transaction was manually voided. |
+
+## Key fields on E_Sign_Transaction__c
+
+| Field | Description |
+|---|---|
+| `kestrel__Status__c` | Current status of the transaction. |
+| `kestrel__Signer_Name__c` | The customer's name as entered at signing time. |
+| `kestrel__Signer_Email__c` | The email address the signing link was sent to. |
+| `kestrel__Signing_URL__c` | The unique URL the customer uses to sign the document. |
+| `kestrel__Expiration_Date__c` | Date and time the signing link expires (7 days from transaction creation). |
+| `kestrel__Document_Title__c` | Title of the document, e.g. `Quote #00001`. |
+| `kestrel__Quote__c` | Lookup to the Salesforce Quote this transaction was created from. |
+| `kestrel__VF_Page_Name__c` | The Visualforce page name used to render the document PDF. |
+| `kestrel__Document_ContentDocumentId__c` | Salesforce ContentDocument Id of the rendered PDF attached to the transaction. |
+
+## PDF Formats
+
+PDF Formats (`kestrel__PDF_Format__c`) define which Visualforce page Kestrel uses to render the quote document. Each format has a `kestrel__Visualforce_Page_Name__c` field that stores the API name of the Visualforce page.
+
+A quote's PDF Format is set via the `PDF_Format__c` lookup field on the `Quote` object. The `quotePdfGenerator` component reads this field and resolves the Visualforce page name automatically.
+
+To create and manage PDF Formats, see [PDF Formats](/administration/pdf-formats).
+
+## E-Sign site setup
+
+The signing page is hosted on a Salesforce Experience Site named `ESign`. The site must be active in your org for signing links to work.
+
+After installing the Kestrel package:
+
+1. Go to **Setup > User Interface > Sites** in your Salesforce org.
+2. Confirm that a site named `ESign` is listed and its status is **Active**.
+3. If the site is not present or is inactive, contact your N2-Media implementation team to configure it.
+
+<Warning>
+If no active `ESign` site exists in your org, signing links will not work. Customers who click the link will receive an error. Contact your N2-Media implementation team to configure the site before sending any E-Sign transactions.
+</Warning>

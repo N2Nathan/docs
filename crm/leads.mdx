@@ -1,0 +1,38 @@
+---
+title: "Lead Management and Territory Assignment in Kestrel"
+description: "Learn how Kestrel automatically assigns territories to leads based on location and enables one-click lead conversion with appointment scheduling."
+---
+
+Kestrel enhances Salesforce Lead records with automatic territory assignment and a built-in appointment calendar for scheduling sales visits. When a lead has a mailing address that falls within an active territory polygon, Kestrel links the territory to the lead and surfaces the right reps for scheduling — so you can move from inquiry to booked appointment in a single step.
+
+## Territory assignment
+
+When a lead is created or updated, Kestrel checks the lead's address against the boundaries of all active territory polygons. If the address falls within a territory, the `Territory__c` lookup on the Lead record is set to that territory automatically.
+
+Once a territory is assigned, Kestrel can resolve the reps responsible for that area. It looks up all Territory Assignments linked to the territory that have both a **User** and **Work Hours** configured — these are the reps whose availability will appear in the Appointment Calendar.
+
+### Key fields on Lead
+
+| Field | Description |
+|---|---|
+| `Territory__c` | Lookup to the Territory assigned to this lead based on the lead's mailing address. |
+
+<Note>
+A lead must have a mailing address, and that address must fall within an active territory that has at least one Territory Assignment with both a User and Work Hours configured. Without these prerequisites, no territory will be assigned and no availability will appear in the calendar.
+</Note>
+
+## Lead conversion
+
+The Appointment Calendar component on the Lead record page shows rep availability by date, filtered to the reps assigned to the lead's territory. Once you find a suitable time, you can convert the lead and create the appointment in a single action.
+
+<Steps>
+  <Step title="Select a date and time slot">
+    On the Lead record, the Appointment Calendar displays available dates. Click a date to see the available time slots grouped by rep.
+  </Step>
+  <Step title="Choose a slot">
+    Click a time slot to select it. The selected rep and time are highlighted before you proceed.
+  </Step>
+  <Step title="Convert the lead">
+    Click **Next**, review the confirmation details, then click **Confirm**. Kestrel converts the lead to an Opportunity, Contact, and Account, and creates a calendar Event linked to the new Opportunity. The Event is assigned to the selected rep and uses the lead's mailing address as the event location.
+  </Step>
+</Steps>

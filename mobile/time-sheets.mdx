@@ -1,0 +1,57 @@
+---
+title: "Track Time with Clock-In and Clock-Out on Mobile"
+description: "Use the Kestrel Mobile App to clock in and out of work appointments. Time sheet entries sync to Salesforce and support crew-level visibility for supervisors."
+---
+
+The Kestrel Mobile App includes time tracking that lets you clock in and out of work appointments directly from your phone. Time sheet entries are created as `kestrel__Time_Sheet__c` records in Salesforce and are visible to crew supervisors in real time.
+
+## Clocking in
+
+<Steps>
+  <Step title="Open an appointment">
+    Go to the **Schedule** screen and tap the appointment you are starting work on.
+  </Step>
+  <Step title="Tap Clock In">
+    Tap the **Clock In** button on the appointment screen.
+  </Step>
+  <Step title="Time sheet created in Salesforce">
+    The app creates a `kestrel__Time_Sheet__c` record in Salesforce with:
+
+    - Your Field Resource ID
+    - The Work Order linked to the appointment
+    - The Work Appointment ID
+    - Clock-in datetime (current time)
+  </Step>
+  <Step title="Confirmation">
+    The appointment card updates to show that you are clocked in.
+  </Step>
+</Steps>
+
+## Clocking out
+
+When you finish work on an appointment:
+
+1. Return to the appointment screen.
+2. Tap **Clock Out**.
+3. The app updates your Time Sheet record with the clock-out datetime. The `kestrel__Hours_Logged__c` field is calculated automatically.
+
+## Viewing crew time sheets
+
+If you are a crew lead, the Time Sheets screen shows clock-in and clock-out entries for all active crew members for the current day. Members who have not yet clocked in appear in the list with an empty log, so you can quickly see who still needs to start their day.
+
+## Time sheet fields
+
+The following fields are recorded on each `kestrel__Time_Sheet__c` record:
+
+| Field | Description |
+|---|---|
+| `kestrel__Field_Resource__c` | The technician's Field Resource |
+| `kestrel__Work_Order__c` | The related Work Order |
+| `kestrel__Work_Appointment__c` | The related Work Appointment |
+| `kestrel__Clock_In_Date_Time__c` | When the technician clocked in |
+| `kestrel__Clock_Out_Date_Time__c` | When the technician clocked out (null if still clocked in) |
+| `kestrel__Hours_Logged__c` | Calculated hours between clock-in and clock-out |
+
+<Note>
+  Clock-in times are recorded in UTC and displayed in your device's local timezone.
+</Note>

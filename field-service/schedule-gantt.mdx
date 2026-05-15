@@ -1,0 +1,102 @@
+---
+title: "Schedule Field Jobs with the Kestrel Gantt Chart"
+description: "Use the Schedule Gantt to drag and drop work appointments across field resource rows. Schedule, reschedule, and unschedule jobs from a single dispatcher view."
+---
+
+The Schedule Gantt is a Salesforce Lightning component that gives dispatchers a visual calendar of every Work Appointment and the Field Resources assigned to them. Appointments appear as colored bars on a time grid organized by resource, grouped by territory. A sidebar panel on the left lists all unscheduled appointments so you can drag them onto the grid without leaving the page.
+
+## Navigating the Gantt
+
+When the Schedule Gantt loads, it fetches all active Field Resources grouped by territory and all Work Assignments within the selected date range.
+
+- **Date range** — Use the **Today**, **2 Days**, and **Week** buttons in the toolbar to change how many days are visible. Use the **Calendar** button to jump to a specific date.
+- **Territory and resource rows** — Resources appear as rows nested under their territory. Territory rows are header rows only; appointment bars sit on resource rows.
+- **Unscheduled appointments panel** — The left sidebar lists all Work Appointments that have no Work Assignment (not yet assigned to any resource). Use the search box to filter by appointment name. Drag a card from this panel onto a resource row to schedule it.
+- **Map view** — Toggle to **Map** in the toolbar to see a geographic map of resource locations and appointment addresses.
+
+<Note>
+The Gantt loads up to 500 Work Assignments within the selected date range and up to 200 unscheduled appointments. If your organization has more records than these limits, narrow the date range or filter appointments before dispatching.
+</Note>
+
+## Scheduling an appointment
+
+<Steps>
+  <Step title="Open the Schedule Gantt component">
+    Navigate to the page in your Salesforce org where the Schedule Gantt component is placed. The Gantt loads resources, existing assignments, and unscheduled appointments automatically.
+  </Step>
+  <Step title="Find the unscheduled appointment">
+    Locate the Work Appointment in the left sidebar panel. Use the search box to filter by name if needed. Each card displays the appointment name, address, and current status.
+  </Step>
+  <Step title="Drag the appointment onto a resource row">
+    Click and drag the appointment card from the sidebar and drop it onto the desired resource row at the date and time you want. The Gantt snaps the drop position to the resource's working hours if a work window is configured for that day.
+  </Step>
+  <Step title="Appointment is scheduled">
+    Kestrel creates a Work Assignment linking the appointment to the selected Field Resource, sets the appointment's `Status__c` to `Scheduled`, and records the scheduled start and end times. The appointment bar appears on the Gantt row immediately.
+  </Step>
+</Steps>
+
+## Rescheduling
+
+To move an appointment that is already scheduled to a different time or a different resource:
+
+1. Find the appointment bar on the Gantt grid.
+2. Click and drag the bar to the new time slot. You can drag it to a different resource row to reassign it.
+3. A confirmation dialog appears showing the new start and end times. Click **Confirm** to save, or **Cancel** to revert the change.
+
+Kestrel validates the new time slot against the resource's working hours and checks for overlaps with other appointments on the same resource. If either check fails, the drag is reverted and an error message is displayed.
+
+<Warning>
+Dragging an appointment outside a resource's working hours, or onto a time slot that overlaps an existing booking, is not allowed. The Gantt will revert the bar to its original position and show an error toast.
+</Warning>
+
+## Unscheduling
+
+To remove an appointment from a resource without deleting it:
+
+1. Click the appointment bar on the Gantt to open the detail panel on the right.
+2. Click **Unschedule** in the panel footer.
+
+Kestrel deletes the Work Assignment record and resets the appointment's `Status__c` to `Scheduled` with the scheduled start and end times cleared to null. The appointment moves back to the unscheduled sidebar panel.
+
+## Status colors
+
+Gantt bar colors reflect each appointment's status. Default colors are built in, and you can override them using Kestrel Config entries.
+
+To customize a status color, create or update a `Kestrel_Config__mdt` record with a `DeveloperName` matching the pattern `fsm_status_<StatusValue>` (spaces in the status value become underscores). The `Value__c` field must be a pipe-delimited string in the format:
+
+```
+bgColor|borderColor|textColor|sortOrder
+```
+
+**Example**
+
+```
+#2196F3|#1565C0|#FFFFFF|1
+```
+
+**Default colors**
+
+| Status | Background | Border |
+|---|---|---|
+| `Scheduled` | `#0176d3` | `#014486` |
+| `In Progress` | `#dd7a01` | `#b86600` |
+| `Confirmed` | `#2e844a` | `#1d6330` |
+| `Estimate` | `#706e6b` | `#514f4d` |
+| `Emergency` | `#ba0517` | `#8e030f` |
+
+If a `fsm_status_*` Kestrel Config record exists for a status, its colors override the defaults. If no config record is found, the default colors apply.
+
+## Tooltip fields
+
+When a dispatcher clicks an appointment bar on the Gantt, a detail panel opens showing key information about the appointment. The fields displayed in this panel are driven by two Salesforce Field Sets on the **Work Order** object:
+
+| Field set | Purpose |
+|---|---|
+| `Work_Appointment_Display` | Fields shown on the appointment bar in the Gantt grid. |
+| `Work_Appointment_Tooltip` | Fields shown when hovering over or clicking an appointment. |
+
+To add or remove fields, go to **Salesforce Setup → Object Manager → Work Order → Field Sets** and edit either field set. Changes take effect immediately without a deployment.
+
+<Tip>
+The `Work_Appointment_Tooltip` field set ships with Work Order Number, Subject, Street, City, State, and Postal Code by default. Add Account Name or Contact Phone to give dispatchers more context at a glance.
+</Tip>

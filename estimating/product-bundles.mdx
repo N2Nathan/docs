@@ -1,0 +1,81 @@
+---
+title: "Set Up Product Bundles with Components and Options"
+description: "Kestrel's product bundle system lets you define nested product configurations with fixed components and selectable option groups for accurate quoting."
+---
+
+Kestrel adds a bundle configuration layer on top of Salesforce Products. Bundles let you define a parent product that expands into component line items when added to a quote. You can also define option groups where customers choose from alternatives, giving your sales team a guided configuration experience at quote time.
+
+## How bundles work
+
+- Products with `Type__c = 'Product'` are treated as bundle headers and appear in the Quote Builder product grid.
+- `kestrel__Product_Component__c` records link a parent product to its child products (fixed components) or to option groups (selectable alternatives).
+- When the Quote Builder processes a bundle, it walks the entire component tree recursively and compounds quantities at each level. A component with quantity 3 inside a sub-bundle with quantity 2 results in a quote line item with quantity 6.
+- Sub-bundles are fully exploded into their leaf-level components — the sub-bundle header itself does **not** appear as a quote line item. Only leaf products (those with no further `Product_Component__c` children) produce line items.
+
+### Bundle structure
+
+A bundle follows this shape:
+
+```
+Parent Product
+├── Fixed Component A       (always included)
+├── Fixed Component B       (always included)
+└── Option Group 1
+    ├── Option C            (customer picks one)
+    └── Option D            (customer picks one)
+```
+
+The parent product and any sub-bundle headers are never added to the quote directly. Only the fixed components and the customer's chosen option product appear as `QuoteLineItem` records.
+
+## Setting up a bundle
+
+<Steps>
+  <Step title="Create the parent product">
+    Create a `Product2` record in Salesforce. Set `Type__c` to `Product` and mark the record as **Active**. Only active products with `Type__c = 'Product'` appear in the Quote Builder.
+  </Step>
+  <Step title="Add Product Component records for fixed components">
+    Create one `kestrel__Product_Component__c` record for each fixed component:
+
+    - Set `kestrel__Product__c` to the parent product.
+    - Set `kestrel__Component__c` to the child product (the component that will become a line item).
+    - Set `kestrel__Quantity__c` to the quantity of that component in the bundle.
+
+    Leave `kestrel__Product_Option__c` blank for fixed components.
+  </Step>
+  <Step title="Create an option group">
+    For each set of alternatives, create a `kestrel__Product_Option__c` record. This object has only a **Name** field — the name is what appears as the group heading in the Quote Builder.
+  </Step>
+  <Step title="Link the option group to the parent product">
+    Create a `kestrel__Product_Component__c` record that ties the option group to the parent bundle:
+
+    - Set `kestrel__Product__c` to the parent product.
+    - Set `kestrel__Product_Option__c` to the option group you just created.
+    - Leave `kestrel__Component__c` blank.
+  </Step>
+  <Step title="Add option line items">
+    Create one `kestrel__Product_Option_Line__c` record for each product that belongs to the option group:
+
+    - Set `kestrel__Product_Option__c` to the option group.
+    - Set `kestrel__Product__c` to the option product.
+    - Set `kestrel__Quantity__c` to the quantity that will be added to the quote when this option is selected.
+  </Step>
+</Steps>
+
+## Key objects and fields
+
+| Field | Description |
+|---|---|
+| `Product2.Type__c` | Must be `'Product'` for the record to appear in the Quote Builder. |
+| `Product2.Primary_List_Image_URL__c` | URL of the product image shown on the tile in the Quote Builder UI. |
+| `kestrel__Product_Component__c.kestrel__Product__c` | Lookup to the parent product (the bundle or sub-bundle that owns this component row). |
+| `kestrel__Product_Component__c.kestrel__Component__c` | Lookup to the fixed component product. Populate this field for fixed components; leave blank when using an option group. |
+| `kestrel__Product_Component__c.kestrel__Product_Option__c` | Lookup to an option group. Populate this field instead of `kestrel__Component__c` to attach an option group to the bundle. |
+| `kestrel__Product_Component__c.kestrel__Quantity__c` | Quantity of the component or option. This value is multiplied by the quantity of any parent bundle when building quote line items. |
+| `kestrel__Product_Option__c.Name` | Display name of the option group shown in the Quote Builder configuration step. |
+| `kestrel__Product_Option_Line__c.kestrel__Product_Option__c` | Lookup to the option group this line belongs to. |
+| `kestrel__Product_Option_Line__c.kestrel__Product__c` | Lookup to the product added to the quote when this option is selected. |
+| `kestrel__Product_Option_Line__c.kestrel__Quantity__c` | Quantity added to the quote for this option. |
+
+<Tip>
+You can nest sub-bundles to any depth. Kestrel recursively processes the entire component tree and only creates quote line items for leaf products — those with no `kestrel__Product_Component__c` children of their own.
+</Tip>

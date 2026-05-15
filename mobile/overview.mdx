@@ -1,0 +1,44 @@
+---
+title: "Kestrel Field Mobile App: Overview for Field Technicians"
+description: "The Kestrel Field Mobile App gives technicians daily schedules, work order details, time tracking, crew management, and work diagram tools on Android and iOS."
+---
+
+The Kestrel Field Mobile App is a companion application to the Kestrel Salesforce managed package. Designed for field technicians and crew leads, it gives your team everything they need on the job — daily schedule, work order details, time tracking, and the ability to capture work diagrams from their phone or tablet.
+
+## What the app does
+
+<CardGroup cols={2}>
+  <Card title="Schedule" icon="calendar" href="/mobile/schedule">
+    View daily appointments with address and map directions.
+  </Card>
+  <Card title="Work orders" icon="clipboard" href="/mobile/work-orders">
+    Access work order details while in the field.
+  </Card>
+  <Card title="Time sheets" icon="clock" href="/mobile/time-sheets">
+    Clock in and out for work appointments.
+  </Card>
+  <Card title="Crew management" icon="users" href="/mobile/crew">
+    View and manage crew members and their status.
+  </Card>
+  <Card title="Work diagrams" icon="pencil" href="/mobile/work-diagrams">
+    Draw field sketches linked to work orders.
+  </Card>
+</CardGroup>
+
+## Compatibility
+
+- Android and iOS are both supported. The app is built with React Native and Expo.
+- Requires the Kestrel managed package installed in your Salesforce org.
+- Connects to your Salesforce org via OAuth 2.0 — no additional backend is required.
+
+## Prerequisites
+
+Before a field technician can use the app, the following must be in place:
+
+- Each technician must have a Salesforce user account in your org.
+- Each technician needs a `kestrel__Field_Resource__c` record linked to their Salesforce User.
+- The Field Resource must be assigned to at least one Territory with Work Hours for appointments to appear on the Schedule screen.
+
+<Note>
+  The app is a companion to Kestrel in Salesforce. All data is stored in your Salesforce org — the app reads and writes directly via the Salesforce REST API.
+</Note>

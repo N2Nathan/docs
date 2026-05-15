@@ -1,0 +1,50 @@
+---
+title: "Get Started with the Kestrel Mobile App"
+description: "Set up the Kestrel Mobile App in five steps: install the app, log in to Salesforce, verify your Field Resource, and view your first scheduled appointment."
+---
+
+This guide walks you through everything you need to do the first time you use the Kestrel Mobile App — from downloading the app to seeing your first work appointment on your schedule.
+
+## Before you start
+
+<Info>
+  Make sure the following are in place before you begin:
+
+  - You have a Salesforce user account in the org that has Kestrel installed.
+  - Your Salesforce admin has created a `kestrel__Field_Resource__c` record linked to your User.
+  - You have been assigned to at least one Territory with Work Appointments scheduled for you.
+</Info>
+
+## Setup steps
+
+<Steps>
+  <Step title="Install the app">
+    Download the Kestrel Field Mobile App from the Google Play Store (Android) or the App Store (iOS). Contact your N2-Media administrator for the app link.
+  </Step>
+  <Step title="Log in">
+    Open the app, enter your Salesforce org domain if needed (leave blank for production), and tap **Log In**. Complete authentication in the browser when prompted.
+  </Step>
+  <Step title="Verify your identity">
+    After logging in, the app loads your user profile from Salesforce. If you see your name displayed, you are connected successfully.
+  </Step>
+  <Step title="Check your schedule">
+    Tap the **Schedule** tab to see your appointments for today. If appointments appear, your Field Resource is configured correctly.
+  </Step>
+  <Step title="Clock in to your first appointment">
+    Tap an appointment, then tap **Clock In** to start your time sheet entry.
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="No appointments showing on my schedule">
+    You may not have a Field Resource linked to your Salesforce User, or no appointments have been assigned to your Field Resource. Contact your Salesforce admin to verify your `kestrel__Field_Resource__c` record and that you are assigned to a Territory with Work Hours.
+  </Accordion>
+  <Accordion title="Login fails or I'm redirected back to the login screen">
+    Double-check your org domain. For sandboxes, enter the full sandbox login URL (for example, `https://mycompany.sandbox.my.salesforce.com`). For production orgs with a custom domain, enter just the subdomain.
+  </Accordion>
+  <Accordion title="I can see appointments but the address is missing">
+    The Work Appointment may not have an address. The appointment address is populated from the Work Order when the appointment is created. Contact your dispatcher to ensure the Work Order has a valid service address.
+  </Accordion>
+</AccordionGroup>

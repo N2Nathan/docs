@@ -1,0 +1,60 @@
+---
+title: "Kestrel: Field Service Management for Service Trades"
+description: "Kestrel is a Salesforce-native platform for service trade businesses. Manage leads, territories, scheduling, quoting, e-sign, and field operations in one place."
+---
+
+Kestrel is a Salesforce managed package built for crew-based service trade businesses — roofing, HVAC, solar, and similar industries. It extends Salesforce with everything you need to run your field operations: territory management, appointment scheduling, product quoting, electronic signatures, and a dedicated mobile app for your technicians in the field.
+
+<CardGroup cols={2}>
+  <Card title="Install Kestrel" icon="download" href="/installation">
+    Install the Kestrel managed package in your Salesforce org and complete initial setup.
+  </Card>
+  <Card title="Configure Kestrel" icon="gear" href="/configuration">
+    Set up record types, field mappings, and module-level settings using Kestrel Config.
+  </Card>
+  <Card title="Field Service" icon="truck" href="/field-service/work-orders">
+    Manage work orders, schedule appointments, and dispatch field resources with the Gantt view.
+  </Card>
+  <Card title="Mobile App" icon="mobile" href="/mobile/overview">
+    Give your field technicians a dedicated mobile app to view their schedule and log time.
+  </Card>
+</CardGroup>
+
+## What Kestrel does
+
+Kestrel brings together the full lifecycle of a service job — from the first lead inquiry to completed work — inside your Salesforce org. Each module builds on the last:
+
+<Steps>
+  <Step title="Capture and qualify leads">
+    Use the **Appointment Calendar** component to schedule sales appointments directly from a lead record. Kestrel checks rep availability against territory assignments and work hours, then converts the lead and creates a calendar event in one action.
+  </Step>
+  <Step title="Create a quote">
+    From an opportunity, launch the **Quote Builder** to select bundled products. Kestrel expands product bundles into their component line items, lets you choose option groups, and generates a Salesforce Quote automatically.
+  </Step>
+  <Step title="Send for e-signature">
+    Use the **E-Sign** component to render the quote as a PDF, send a signing link to your customer, and capture their signature — all without leaving Salesforce.
+  </Step>
+  <Step title="Schedule the work">
+    When the opportunity closes, Kestrel creates a Work Order. Use the **Schedule Gantt** to assign work appointments to field resources and drag-and-drop to reschedule.
+  </Step>
+  <Step title="Complete in the field">
+    Field technicians use the **Kestrel Mobile App** to view their daily schedule, clock in/out, manage their crew, and capture work diagrams on-site.
+  </Step>
+</Steps>
+
+## Explore by module
+
+<CardGroup cols={2}>
+  <Card title="CRM & Territories" icon="map" href="/crm/territories">
+    Draw service and sales territories on a map and assign reps and crews.
+  </Card>
+  <Card title="Quoting & Bundles" icon="file-invoice-dollar" href="/estimating/product-bundles">
+    Build product bundles with nested components and selectable option groups.
+  </Card>
+  <Card title="E-Sign" icon="signature" href="/estimating/esign">
+    Send contracts for electronic signature and track signing status.
+  </Card>
+  <Card title="Schedule Gantt" icon="calendar-days" href="/field-service/schedule-gantt">
+    Visualize and manage your field team's schedule across territories.
+  </Card>
+</CardGroup>

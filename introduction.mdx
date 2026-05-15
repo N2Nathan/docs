@@ -1,0 +1,35 @@
+---
+title: "Kestrel: Salesforce Field Service for Service Trades"
+description: "Kestrel is a Salesforce managed package that adds territory management, scheduling, quoting, e-sign, and field mobile capabilities to your Salesforce org."
+---
+
+Kestrel is a Salesforce managed package built for crew-based service trades — roofing, HVAC, solar, and similar businesses that send teams into the field to deliver work. It extends your Salesforce org with territory management, Gantt-based scheduling, estimating, electronic signature, and a mobile app so that every part of the job lifecycle — from the first lead to the final invoice — lives in a single system.
+
+## Key modules
+
+<CardGroup cols={2}>
+  <Card title="CRM" icon="users" href="/crm/leads">
+    Manage leads, appointments, and opportunity-to-work-order conversion with configurable field mappings and stage validation.
+  </Card>
+  <Card title="Field Service Management" icon="calendar" href="/field-service/work-orders">
+    Schedule crews on an interactive Gantt chart with territory-aware dispatch, status color coding, and travel time tracking.
+  </Card>
+  <Card title="Estimating & E-Sign" icon="file-signature" href="/estimating/quotes">
+    Build line-item quotes with configurable markup, tax, and labor rates, then send them for electronic signature directly from Salesforce.
+  </Card>
+  <Card title="Mobile App" icon="mobile" href="/mobile/overview">
+    Give field crews mobile access to their schedule, work orders, time tracking, crew management, and field diagrams.
+  </Card>
+</CardGroup>
+
+## Prerequisites
+
+Before installing Kestrel, confirm your environment meets the following requirements:
+
+- **Salesforce org** — Enterprise edition or higher is recommended. Kestrel uses Custom Metadata, Apex, and Lightning Web Components that require a full platform license.
+- **Custom Address fields enabled** — Kestrel uses Salesforce Custom Address fields on several objects. These must be enabled in your org before the package is installed.
+- **Trusted Site URLs** — After installation you will need to manually add your Salesforce org domain to the Trusted Sites list in Setup. This is a known prerequisite that must be configured before using Kestrel components.
+
+## How it works
+
+Once installed, Kestrel adds a set of Lightning components, Apex classes, and Custom Metadata records (`Kestrel_Config__mdt`) to your org. All behavior — appointment durations, status colors, field mappings, integration toggles, and more — is controlled through these metadata records and exposed through the Kestrel Configuration component. Settings are scoped to Salesforce record types so you can run distinct configurations for residential and commercial lines of business within the same org.

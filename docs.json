@@ -1,0 +1,90 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Kestrel",
+  "theme": "almond",
+  "logo": "/images/preview.png",
+  "favicon": "https://icons.duckduckgo.com/ip3/app.getguru.com.ico",
+  "colors": {
+    "primary": "#040c0c"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/N2-Media/Kestrel"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Kestrel Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "configuration"
+            ]
+          },
+          {
+            "group": "CRM",
+            "pages": [
+              "crm/leads",
+              "crm/territories",
+              "crm/appointment-calendar"
+            ]
+          },
+          {
+            "group": "Field Service",
+            "pages": [
+              "field-service/work-orders",
+              "field-service/work-appointments",
+              "field-service/schedule-gantt",
+              "field-service/field-resources"
+            ]
+          },
+          {
+            "group": "Estimating & E-Sign",
+            "pages": [
+              "estimating/quotes",
+              "estimating/product-bundles",
+              "estimating/esign"
+            ]
+          },
+          {
+            "group": "Administration",
+            "pages": [
+              "administration/kestrel-config",
+              "administration/work-hours",
+              "administration/pdf-formats"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Mobile App",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "mobile/overview",
+              "mobile/authentication",
+              "mobile/quickstart"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "mobile/schedule",
+              "mobile/work-orders",
+              "mobile/time-sheets",
+              "mobile/crew",
+              "mobile/work-diagrams"
+            ]
+          }
+        ],
+        "icon": "mobile"
+      }
+    ]
+  }
+}

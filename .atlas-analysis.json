@@ -1,0 +1,121 @@
+{
+  "projectType": "saas",
+  "projectName": "Kestrel",
+  "projectDescription": "A Salesforce-native field service management platform for crew-based service trades, combining CRM, estimating, scheduling, territory management, e-sign, and a mobile app for field technicians.",
+  "theme": "almond",
+  "primaryColor": "#040c0c",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "configuration"
+            ]
+          },
+          {
+            "group": "CRM",
+            "pages": [
+              "crm/leads",
+              "crm/territories",
+              "crm/appointment-calendar"
+            ]
+          },
+          {
+            "group": "Field Service",
+            "pages": [
+              "field-service/work-orders",
+              "field-service/work-appointments",
+              "field-service/schedule-gantt",
+              "field-service/field-resources"
+            ]
+          },
+          {
+            "group": "Estimating & E-Sign",
+            "pages": [
+              "estimating/quotes",
+              "estimating/product-bundles",
+              "estimating/esign"
+            ]
+          },
+          {
+            "group": "Administration",
+            "pages": [
+              "administration/kestrel-config",
+              "administration/work-hours",
+              "administration/pdf-formats"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Mobile App",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "mobile/overview",
+              "mobile/authentication",
+              "mobile/quickstart"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "mobile/schedule",
+              "mobile/work-orders",
+              "mobile/time-sheets",
+              "mobile/crew",
+              "mobile/work-diagrams"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Territory management with geographic polygon editor and overlap detection",
+    "Schedule Gantt chart for drag-and-drop appointment scheduling",
+    "Appointment calendar for lead conversion with rep availability",
+    "Product bundle configurator with nested components and option groups",
+    "Quote builder with automatic QuoteLineItem generation",
+    "Electronic signature workflow with email delivery and PDF signing",
+    "Field technician mobile app (React Native/Expo) for iOS and Android",
+    "Time sheet clock-in/clock-out with crew visibility",
+    "Work diagram drawing tool attached to work orders",
+    "Crew management with field resource member tracking and GPS location",
+    "Kestrel Config metadata-driven configuration per record type",
+    "CRM field mapping from Opportunity to Work Order on close-won"
+  ],
+  "publicApiSurface": [
+    "AppointmentCalendarController.getAvailableDates(minDate, maxDate, leadId)",
+    "AppointmentCalendarController.convertLead(leadId, appointmentDate, appointmentStart, appointmentEnd, repId, locationString)",
+    "ScheduleGanttController.getAssignments(rangeStart, rangeEnd)",
+    "ScheduleGanttController.scheduleAppointment(appointmentId, resourceId, scheduledStart, scheduledEnd)",
+    "ScheduleGanttController.rescheduleAssignment(assignmentId, newResourceId, newStartIso, newEndIso)",
+    "ScheduleGanttController.unscheduleAssignment(assignmentId)",
+    "CreateWorkAppointmentController.createAndSchedule(workOrderId, resourceId, scheduledStart, scheduledEnd, durationHours)",
+    "TerritoryMapController.saveTerritory(territoryId, name, polygonJson, color, description, type, recordtype)",
+    "TerritoryMapController.saveTerritoryAssignment(territoryId, fieldResourceId, userId, workHoursId)",
+    "CreateQuoteController.getBundleProducts(opportunityId)",
+    "CreateQuoteController.getConfiguration(productId)",
+    "CreateQuoteController.createQuote(opportunityId, rootProductId, selectionsJson, quoteName)",
+    "ESignService.createFromQuote(quoteId, signerName, signerEmail, vfPageName)",
+    "ESignService.sendSignatureEmail(transactionId)",
+    "KestrelConfigController.getConfigs(recordTypeDevName)",
+    "KestrelConfigController.saveConfigs(entries, recordTypeDevName, allRecordTypeDevNames, globalKeys)",
+    "Mobile: fetchAppointmentsForDate(userId, date)",
+    "Mobile: fetchMyWorkOrders(userId)",
+    "Mobile: fetchTimeSheetsForDate(userId, date)",
+    "Mobile: createTimeSheet(input: CreateTimeSheetInput)",
+    "Mobile: fetchCrew(userId)",
+    "Mobile: addCrewMember(parentResourceId, input: AddCrewMemberInput)",
+    "Mobile: ensureWorkDiagramForWorkOrder(workOrderId)"
+  ]
+}

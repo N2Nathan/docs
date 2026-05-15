@@ -1,0 +1,46 @@
+---
+title: "Capture Field Sketches with Work Diagrams"
+description: "The Work Diagrams feature lets field technicians draw sketches and markup diagrams on-site and link them to Work Orders in Salesforce."
+---
+
+Work Diagrams let you create freehand sketches and field drawings directly on your mobile device. Each diagram is linked to a Work Order in Salesforce via the `kestrel__Work_Diagram__c` object, giving your back office a visual record of work performed.
+
+## Creating a work diagram
+
+<Steps>
+  <Step title="Open a Work Order">
+    Open a Work Order from the Schedule or Work Orders screen.
+  </Step>
+  <Step title="Open the diagram canvas">
+    Tap **Work Diagram** to open the diagram canvas.
+  </Step>
+  <Step title="Diagram record created automatically">
+    If no diagram exists for this Work Order, the app automatically creates a new `kestrel__Work_Diagram__c` record and links it to the Work Order.
+  </Step>
+  <Step title="Draw your diagram">
+    Draw on the canvas using your finger or stylus.
+  </Step>
+  <Step title="Save">
+    Tap **Save** to write the diagram back to Salesforce.
+  </Step>
+</Steps>
+
+## How diagrams are stored
+
+- Diagrams are stored as `kestrel__Work_Diagram__c` records in Salesforce.
+- Each Work Order has a `kestrel__Work_Diagram__c` lookup field that points to its diagram.
+- If a Work Order already has a diagram linked, the app opens the existing diagram for editing rather than creating a new one.
+- The drawing data is stored directly on the diagram record.
+
+## Viewing diagrams in Salesforce
+
+To view a diagram from the Salesforce desktop:
+
+1. Open the Work Order record in Salesforce.
+2. Navigate to the related `kestrel__Work_Diagram__c` record to view the diagram.
+
+The **Work Diagram** Lightning component is also available to place on Work Order Lightning Record Pages, so diagrams can be viewed inline without navigating away from the Work Order.
+
+<Note>
+  Each Work Order supports one diagram. To start fresh, a Salesforce admin can delete the linked Work Diagram record. The next time a technician opens the diagram feature for that Work Order, a new diagram will be created automatically.
+</Note>

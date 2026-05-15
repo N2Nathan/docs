@@ -1,0 +1,41 @@
+---
+title: "Install Kestrel in Your Salesforce Org"
+description: "Step-by-step guide to installing the Kestrel managed package in Salesforce, enabling required prerequisites, and verifying your setup is complete."
+---
+
+Installing Kestrel requires a few preparation steps in Salesforce Setup before the package itself is deployed. Follow the steps below in order — skipping the prerequisite configuration will cause components to fail after installation.
+
+<Steps>
+  <Step title="Enable Custom Address fields">
+    In Salesforce Setup, search for **User Interface** and open the User Interface settings page. Scroll to the **Address Settings** section and enable **Custom Address Fields**. Save your changes.
+
+    Kestrel uses Custom Address fields on several objects. The package installation will fail or behave incorrectly if this setting is not enabled first.
+  </Step>
+
+  <Step title="Install the Kestrel managed package">
+    Use the managed package installation URL provided by your N2-Media implementation team to install Kestrel into your org. When prompted, choose to install for **All Users** unless your N2-Media contact has advised otherwise.
+
+    <Tip>
+      Contact your N2-Media implementation team for the managed package installation URL. Do not install from an unverified source.
+    </Tip>
+  </Step>
+
+  <Step title="Configure Trusted Site URLs">
+    After the package is installed, navigate to **Setup > Security > Trusted Sites** and add your Salesforce org domain as a trusted site. Kestrel's Lightning components make callouts that require this entry to be present.
+
+    <Note>
+      Trusted Site URLs must be configured manually after package installation — this is a known prerequisite.
+    </Note>
+  </Step>
+
+  <Step title="Create default Kestrel settings">
+    Run the **Create Default Kestrel Settings** utility to seed your org with the initial `Kestrel_Config__mdt` records. This utility creates one configuration record per default key for each record type in your org, skipping any records that already exist.
+
+    Your N2-Media implementation team can run this utility from the Developer Console or provide a setup button depending on your implementation. Default values include sensible starting points for all modules — for example, a sales appointment duration of 120 minutes, an estimating markup of 35%, and a 30-day quote validity period.
+  </Step>
+
+  <Step title="Verify your installation">
+    Navigate to the **Kestrel Configuration** tab in your Salesforce org. If the tab loads and displays a record type selector, the package is installed correctly and your settings have been deployed. If the tab is missing, check that the tab visibility is set to **Default On** for the relevant profiles.
+  </Step>
+</Steps>
+

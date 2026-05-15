@@ -1,0 +1,41 @@
+---
+title: "View Your Daily Schedule on the Kestrel Mobile App"
+description: "The Schedule screen shows your work appointments for each day, including address, time window, and job details. Navigate dates and get directions to job sites."
+---
+
+The Schedule screen is your daily view of work appointments. It displays every appointment assigned to your Field Resource — or assigned to any crew you are part of — for the selected date.
+
+## Reading your schedule
+
+Each appointment card on the Schedule screen shows:
+
+- Appointment name
+- Status
+- Scheduled start and end time
+- Job site address
+
+Tap an appointment card to see more details, including the linked Work Order number and subject. Swipe left or right, or use the date picker, to navigate to a different day.
+
+## How assignments work
+
+The app determines which appointments to show using the following logic:
+
+- It looks up your Field Resource (`kestrel__Field_Resource__c`) based on your Salesforce User ID.
+- It also checks whether you are a member of any crew (`kestrel__Field_Resource_Member__c`) and includes appointments assigned to those crew resources.
+- Appointments are ordered by scheduled start time, earliest first.
+
+## Getting directions
+
+Tap the address on an appointment card to open it in your device's maps app. The app passes the full appointment address — street, city, state, and postal code — to the maps app for turn-by-turn navigation.
+
+## Appointment statuses
+
+Appointment statuses reflect the `kestrel__Status__c` field on the `kestrel__Work_Appointment__c` record in Salesforce. Common statuses you may see include:
+
+| Status | Meaning |
+|---|---|
+| Scheduled | The appointment is assigned and upcoming |
+| In Progress | Work has started on the appointment |
+| Confirmed | The appointment has been confirmed with the customer |
+| Estimate | The visit is for an estimate, not full job execution |
+| Emergency | The appointment is an emergency callout |

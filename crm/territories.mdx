@@ -1,0 +1,75 @@
+---
+title: "Draw and Manage Service Territories in Kestrel"
+description: "Use the Territory Map Editor to draw polygon-based service and sales territories, assign field resources and reps, and prevent territory overlaps."
+---
+
+The Territory Map Editor lets you draw geographic territories on a map and assign field resources or sales reps to serve those areas. Territories control which reps appear in the Appointment Calendar and which crews appear in the Gantt scheduler, so accurate boundaries are important for routing leads and work orders to the right people.
+
+## Territory types
+
+Kestrel supports three territory types. The type you choose determines which other territories it is allowed to overlap.
+
+- **Sales** — Territories for sales rep coverage. A Sales territory cannot overlap another Sales territory of the same record type, or any Joint territory.
+- **Service** — Territories for field service crew assignment. A Service territory cannot overlap another Service territory of the same record type, or any Joint territory.
+- **Joint** — Shared territories that cannot overlap any other territory of any type.
+
+<Tip>
+Use different colors per territory type to quickly distinguish Sales from Service territories on the map. You can set a hex color (e.g. `#3388ff`) when creating or editing a territory.
+</Tip>
+
+## Creating a territory
+
+<Steps>
+  <Step title="Open the Territory Map Editor">
+    Navigate to the Territory Map Editor component in your Salesforce org.
+  </Step>
+  <Step title="Start a new territory">
+    Click **New Territory**. The polygon drawing toolbar appears on the map.
+  </Step>
+  <Step title="Draw the boundary">
+    Use the polygon tool to draw the territory boundary on the map. Click to place each vertex, then close the shape to finish.
+  </Step>
+  <Step title="Fill in the details">
+    In the form that opens, enter a **Name**, select a **Type** (Sales, Service, or Joint) and **Record Type** (Residential or Commercial), add an optional **Description**, and choose a **Color**.
+  </Step>
+  <Step title="Save">
+    Click **Save**. Kestrel validates that the polygon does not overlap any conflicting territories before saving. If an overlap is detected, the save is blocked and you must adjust the boundary.
+  </Step>
+</Steps>
+
+## Territory fields
+
+| Field | Description |
+|---|---|
+| **Name** | Display name for the territory. |
+| **Type** | Sales, Service, or Joint. Controls overlap rules and which resources can be assigned. |
+| **Record Type** | Residential or Commercial. Used alongside Type to enforce overlap rules. |
+| **Color** | Hex color code used to render the territory polygon on the map. |
+| **Description** | Optional free-text description. |
+| **Active** | When checked, the territory is included in scheduler and calendar queries. Unchecked territories are ignored. |
+| **Polygon JSON** | The territory boundary stored internally as a JSON array of `[lat, lng]` coordinate pairs. Managed by the map editor — you do not edit this directly. |
+
+<Note>
+Territories must be active for them to appear in the Gantt scheduler and Appointment Calendar. New territories are created as active by default.
+</Note>
+
+## Assigning resources
+
+After creating a territory, you can link reps or crews to it through Territory Assignments. Assignments determine which people appear as available when a lead or work order falls in that territory.
+
+<Steps>
+  <Step title="Open assignments">
+    In the Territory Map Editor sidebar, click the assignments icon next to the territory you want to configure.
+  </Step>
+  <Step title="Add an assignment">
+    Click **Add Assignment**. For a Sales territory, select a **User** (individual rep). For a Service territory, select a **Field Resource** (crew). Joint territories can take either.
+  </Step>
+  <Step title="Set work hours">
+    Optionally select **Work Hours** to define when the resource is available within this territory. Work Hours are required for the resource to appear in the Appointment Calendar.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The assignment is created and the resource will appear in scheduling tools for leads and jobs in this territory.
+  </Step>
+</Steps>
+
+Territory Assignments appear in both the Gantt scheduler and the Appointment Calendar. You can edit or delete assignments at any time from the same assignments panel.

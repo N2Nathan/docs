@@ -1,0 +1,57 @@
+---
+title: "Create Quotes from Opportunities in Kestrel"
+description: "Use the Kestrel Quote Builder to generate Salesforce Quotes from bundled products. Select components, choose options, and create quote line items automatically."
+---
+
+The Kestrel Quote Builder is a Lightning component launched from an Opportunity record. It walks you through selecting a product bundle, configuring component options, and generating a Salesforce Quote with all line items populated automatically.
+
+## Creating a quote
+
+<Steps>
+  <Step title="Open an Opportunity record in Salesforce">
+    Navigate to the Opportunity you want to quote against.
+  </Step>
+  <Step title="Click the Create Quote quick action">
+    The Quote Builder opens as a modal with a searchable product grid.
+  </Step>
+  <Step title="Browse available products">
+    Products are displayed with their name, product code, family, description, and starting price drawn from the Opportunity's assigned pricebook. Use the search bar to filter by name, code, or family.
+  </Step>
+  <Step title="Select a product">
+    Click a product tile to load its bundle configuration. Kestrel fetches all components and option groups defined for that product.
+  </Step>
+  <Step title="Configure option groups">
+    For each option group, click the desired option tile to select it. Only one option per group can be selected. Fixed components are included automatically and do not require selection.
+  </Step>
+  <Step title="Enter a quote name">
+    On the review screen, enter a name for the quote. If you leave the field blank, Kestrel defaults to "[Opportunity Name] Quote".
+  </Step>
+  <Step title="Click Create Quote">
+    Kestrel creates a Salesforce Quote with all `QuoteLineItem` records populated and navigates you directly to the new Quote record.
+  </Step>
+</Steps>
+
+## What gets created
+
+When you click **Create Quote**, Kestrel creates the following records:
+
+- A Salesforce `Quote` linked to the Opportunity, with an expiration date set 30 days from creation.
+- `QuoteLineItem` records for each fixed component in the bundle plus each option you selected.
+- Quantities are compounded through nested bundle levels. For example, if a sub-bundle has a quantity of 2 and one of its components has a quantity of 3, the resulting line item carries a quantity of 6.
+- The bundle header product itself does **not** appear as a quote line item — only leaf products in the component tree are added.
+
+<Note>
+After creating the quote, review all line item prices. Any product that was not already in the Opportunity's pricebook will be added automatically with a unit price of $0. Update those prices before sharing the quote with your customer.
+</Note>
+
+## Pricebook behavior
+
+Kestrel uses the pricebook assigned to the Opportunity to look up unit prices for each line item.
+
+- If the Opportunity has no pricebook assigned, Kestrel falls back to the Standard Pricebook and updates the Opportunity's `Pricebook2Id` field accordingly.
+- If a product is missing from the selected pricebook, Kestrel creates the necessary pricebook entry automatically at $0 so the quote can be saved without errors. A Standard Pricebook entry is created first if one does not exist, and then a matching entry is mirrored into the Opportunity's pricebook.
+- If a pricebook entry exists but is inactive, Kestrel reactivates it rather than creating a duplicate.
+
+<Tip>
+To learn how to define the bundles, components, and option groups that appear in the Quote Builder, see [Product Bundles](/estimating/product-bundles).
+</Tip>

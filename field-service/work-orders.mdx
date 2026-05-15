@@ -1,0 +1,68 @@
+---
+title: "Work Orders: Managing Field Service Jobs in Kestrel"
+description: "Work Orders are the central record for field service jobs in Kestrel. Learn how they are created from won opportunities, assigned to territories, and scheduled."
+---
+
+Work Orders in Kestrel extend the standard Salesforce Work Order object with territory assignment and integration into the scheduling, mobile, and measurement workflows. Every field service job flows through a Work Order — from the moment a sale closes to the day a technician completes the work on-site.
+
+## How Work Orders are created
+
+Kestrel can create Work Orders automatically when a deal closes, or you can create them manually at any time.
+
+**Automatic creation on Opportunity close**
+
+When an Opportunity's stage is set to `Closed Won`, Kestrel's `OpportunityClosedWonHandler` trigger fires and creates a Work Order automatically. The trigger only runs if the `crm_auto_create_wo` Kestrel Config entry (or its record-type-specific variant, e.g. `crm_auto_create_wo_Residential`) is set to `true`.
+
+Field values are copied from the Opportunity to the Work Order using field mappings you define in Kestrel Config. Mapping keys follow the pattern `crm_field_map_*` and are read at trigger time, so you can change mappings without deploying code. If a matching Work Order record type exists on the Opportunity, Kestrel assigns the same record type to the new Work Order.
+
+<Note>
+If `crm_auto_create_wo` is missing or its value is not `true`, the trigger exits early and no Work Order is created automatically. You must create Work Orders manually in that case.
+</Note>
+
+**Manual creation**
+
+You can create a Work Order manually from the Work Orders tab or from a related Account or Opportunity record at any time. Make sure to set the `Territory__c` field so the Work Order appears correctly in the scheduler.
+
+## Territory assignment
+
+The `Territory__c` lookup on a Work Order determines which Field Resources appear when you open the **Create Work Appointment** scheduler. When you set a territory on a Work Order, Kestrel filters the Gantt rows to show only the Field Resources assigned to that territory via Territory Assignments.
+
+<Warning>
+If `Territory__c` is blank on a Work Order, the Create Work Appointment quick action will not display any Field Resources. Always assign a territory before scheduling appointments.
+</Warning>
+
+Setting the correct territory also ensures that work hours and crew availability shown in the scheduler reflect the right group of technicians for the job location.
+
+## Key fields
+
+The following fields are most relevant to Kestrel's field service workflows on the Work Order object.
+
+| Field | Description |
+|---|---|
+| `Territory__c` | Territory this Work Order belongs to. Controls which Field Resources appear in the Create Work Appointment scheduler and the Schedule Gantt. |
+| `kestrel__Work_Diagram__c` | Linked Work Diagram for field sketches. Populated by the Kestrel Mobile App when a technician completes a field diagram on-site. |
+| `Opportunity__c` | The Opportunity that generated this Work Order (populated automatically on Closed Won trigger). |
+
+<Tip>
+The `Work_Appointment_Display` and `Work_Appointment_Tooltip` field sets on the Work Order object control which fields appear on appointment bars and tooltips in the Schedule Gantt. Add or remove fields from these field sets in Salesforce Setup to customize the dispatcher view.
+</Tip>
+
+## Work Order lifecycle
+
+<Steps>
+  <Step title="Work Order created">
+    A Work Order is created automatically when an Opportunity is marked Closed Won (if `crm_auto_create_wo` is enabled), or created manually by a dispatcher or administrator.
+  </Step>
+  <Step title="Territory assigned">
+    The `Territory__c` field is set on the Work Order. This links the job to the correct group of Field Resources and ensures the scheduler shows the right crews.
+  </Step>
+  <Step title="Work Appointments created and assigned">
+    A dispatcher opens the Work Order and uses the **Create Work Appointment** quick action or the **Schedule Gantt** to create one or more Work Appointments and assign them to Field Resources. See [Work Appointments](/field-service/work-appointments) and [Schedule Gantt](/field-service/schedule-gantt).
+  </Step>
+  <Step title="Field technicians execute the job">
+    Assigned technicians receive the appointment on the Kestrel Mobile App. They navigate to the job site, complete the work, and capture field sketches and measurements in the app.
+  </Step>
+  <Step title="Work Order completed">
+    Once all appointments are finished and the technician marks the work done, the Work Order status is updated to reflect completion.
+  </Step>
+</Steps>

@@ -1,0 +1,90 @@
+---
+title: "Field Resources: Managing Crews and Individual Technicians"
+description: "Field Resources represent the people and crews that perform service work. Set up individual technicians, create crews, and assign them to territories."
+---
+
+A Field Resource (`kestrel__Field_Resource__c`) represents a person or crew that performs service jobs. Field Resources are assigned to territories and appear as rows in the Schedule Gantt. When a dispatcher schedules or reassigns a Work Appointment, they are selecting a Field Resource to own that appointment. The Kestrel Mobile App also uses Field Resource records to identify the logged-in technician and update their GPS location.
+
+## Types of Field Resources
+
+Kestrel supports two resource types, set via the `kestrel__Type__c` picklist field.
+
+<CardGroup cols={2}>
+  <Card title="Individual" icon="user">
+    A single technician. Individual resources can be linked to a Salesforce User record, which connects their Kestrel identity to their Salesforce login. Use Individual resources for sole operators or named technicians.
+  </Card>
+  <Card title="Crew" icon="users">
+    A team of technicians who work together and are scheduled as a unit. Crew members are tracked via the `kestrel__Field_Resource_Member__c` junction object. Schedule a Crew resource when you want to assign a whole team to a job in a single step.
+  </Card>
+</CardGroup>
+
+## Creating a Field Resource
+
+<Steps>
+  <Step title="Create a Field Resource record">
+    Go to the Field Resources tab (or the `kestrel__Field_Resource__c` object) and click **New**. Give the resource a name — typically the technician's name or the crew's name.
+  </Step>
+  <Step title="Set the Type">
+    Set `kestrel__Type__c` to `Individual` or `Crew`. The default value is `Individual`.
+  </Step>
+  <Step title="Link a Salesforce User (Individual only)">
+    For Individual resources, set `kestrel__User__c` to the technician's Salesforce User record. This allows the Kestrel Mobile App to identify the technician when they log in and to associate GPS updates with the correct Field Resource.
+  </Step>
+  <Step title="Assign the resource to a territory">
+    Create a Territory Assignment record linking the Field Resource to the appropriate territory. The Territory Assignment also controls which Work Hours the resource follows in that territory. See [Territories](/crm/territories) for details.
+  </Step>
+</Steps>
+
+<Note>
+A Field Resource will not appear in the Schedule Gantt or the Create Work Appointment scheduler until it has an active Territory Assignment for a `Service` or `Joint` type territory.
+</Note>
+
+## Crew membership
+
+Crew members are tracked using `kestrel__Field_Resource_Member__c` records. Each member record links a parent Crew resource to an Individual Field Resource that belongs to it.
+
+To add a member to a Crew:
+
+1. Open the Crew's Field Resource record.
+2. Create a new `kestrel__Field_Resource_Member__c` record in the related list.
+3. Set `kestrel__Parent_Field_Resource__c` to the Crew's Field Resource.
+4. Set `kestrel__Field_Resource__c` to the Individual Field Resource joining the crew.
+5. Confirm `kestrel__Active__c` is checked to mark the member as currently active.
+
+The `kestrel__Active__c` checkbox on a Field Resource Member controls whether that person is counted as an active crew member. Unchecking it removes the member from active crew rosters without deleting the historical record.
+
+<Tip>
+Crew members can also be managed from the Kestrel Mobile App by the crew lead. Changes made in the app are reflected in Salesforce in real time.
+</Tip>
+
+## Territory assignment
+
+Field Resources are made available in a territory by creating Territory Assignment records. The Schedule Gantt and the Create Work Appointment scheduler both query Territory Assignments to determine which resources to display for a given Work Order.
+
+Each Territory Assignment can reference a Work Hours record. Work Hours define the daily time windows during which the resource is available within that territory. The Gantt shades non-working hours on each resource row so dispatchers can see availability at a glance.
+
+For full details on setting up territories and work hours, see [Territories](/crm/territories).
+
+## GPS location
+
+The Kestrel Mobile App updates a Field Resource's `kestrel__Last_Location__c` geolocation field each time the technician's device reports a new position. This field stores latitude and longitude as a Salesforce Location type with six decimal places of precision.
+
+The last known location is used in two places:
+
+- **Territory Map** — The map view shows a pin for each resource at their last reported position.
+- **Schedule Gantt map view** — Toggle to the Map view in the Gantt to see both resource locations and appointment addresses on a single map.
+
+<Note>
+GPS updates require the technician to be logged into the Kestrel Mobile App with location permissions granted on their device. If `kestrel__Last_Location__c` is blank, the resource will not appear as a pin on the map.
+</Note>
+
+## Key fields
+
+| Field | Description |
+|---|---|
+| `kestrel__Type__c` | Resource type: `Individual` or `Crew`. Defaults to `Individual`. |
+| `kestrel__User__c` | Linked Salesforce User. Used by the Mobile App to identify the technician. Applies to Individual resources only. |
+| `kestrel__Active__c` | Whether this Field Resource is active. Inactive resources are excluded from scheduling views. |
+| `kestrel__Last_Location__Latitude__s` | Latitude component of the last known GPS position, updated by the Mobile App. |
+| `kestrel__Last_Location__Longitude__s` | Longitude component of the last known GPS position, updated by the Mobile App. |
+| `kestrel__Last_Location_Timestamp__c` | Datetime of the most recent GPS update from the Mobile App. |

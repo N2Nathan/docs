@@ -1,0 +1,46 @@
+---
+title: "Manage Your Crew from the Kestrel Mobile App"
+description: "Crew leads can view crew member details, activate or deactivate members, add new crew members, and track field locations from the Kestrel Mobile App."
+---
+
+If you are assigned as a crew lead — meaning your Field Resource has crew members — the Crew screen in the Kestrel Mobile App lets you manage your team. You can view member details, toggle active status, add new members, and see last known GPS locations.
+
+## Viewing crew members
+
+The Crew screen lists all `kestrel__Field_Resource_Member__c` records where your Field Resource is the parent resource. For each member you can see:
+
+- Name
+- Title
+- Email address
+- Active status
+
+Active members appear at the top of the list. Inactive members are listed below them.
+
+## Activating and deactivating members
+
+To change whether a crew member is active, tap the toggle on their card. This updates the `kestrel__Active__c` field on the `kestrel__Field_Resource_Member__c` record in Salesforce. Only active crew members appear in scheduling and time sheet visibility.
+
+## Adding a crew member
+
+<Steps>
+  <Step title="Open the add member screen">
+    Tap **Add Member** on the Crew screen.
+  </Step>
+  <Step title="Search for a user">
+    Search for a Salesforce User by name.
+  </Step>
+  <Step title="Select the user">
+    Tap the user from the search results.
+  </Step>
+  <Step title="Records created in Salesforce">
+    The app creates a new `kestrel__Field_Resource__c` record (Individual type) linked to that user, then creates a `kestrel__Field_Resource_Member__c` record linking them to your crew as an active member.
+  </Step>
+</Steps>
+
+## Member GPS location
+
+If a crew member has used the mobile app, their last known GPS location is stored on their Field Resource record (`kestrel__Last_Location__c`). This location data is visible on the Territory Map in Salesforce for dispatchers.
+
+<Note>
+  Only Salesforce Users can be added as crew members. The user must have an active Salesforce license in your org.
+</Note>

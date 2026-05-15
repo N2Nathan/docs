@@ -1,0 +1,91 @@
+---
+title: "Kestrel Config: Module Settings and Field Mappings"
+description: "Kestrel Config uses Salesforce Custom Metadata to store per-record-type settings for each module. Learn how to view, edit, and deploy configuration changes."
+---
+
+Kestrel Config is the central configuration system for your Kestrel installation. Settings are stored as Salesforce Custom Metadata records (`Kestrel_Config__mdt`) and organized by module prefix and record type. Changes made through the configuration UI are deployed via the Salesforce Metadata API.
+
+## Accessing configuration
+
+<Steps>
+  <Step title="Open the Kestrel Configuration component">
+    Navigate to the Kestrel Configuration Lightning component in your Salesforce org.
+  </Step>
+  <Step title="Select a record type">
+    Choose a record type from the dropdown to load that record type's settings. The default record type is selected automatically on first load.
+  </Step>
+  <Step title="Browse settings by module">
+    Settings are grouped by module in the left-hand navigation. Select a module — such as CRM, FSM, E-Sign, Estimating, Mobile, or an integration — to view and edit its configuration options.
+  </Step>
+</Steps>
+
+## Configuration key prefixes
+
+Each `Kestrel_Config__mdt` record has a `DeveloperName` that begins with a module prefix. The prefix determines which module the setting belongs to and how it is grouped in the UI.
+
+| Prefix | Module | Description |
+|--------|--------|-------------|
+| `crm_` | CRM | Lead management, scheduling, field mappings |
+| `fsm_` | Field Service | Scheduling, status colors, FSM behavior |
+| `esign_` | E-Sign | E-Sign transaction settings |
+| `est_` | Estimating | Quoting and estimating settings |
+| `mobile_` | Mobile | Mobile app behavior |
+| `qb_` | QuickBooks | QuickBooks integration |
+| `as_` | AccountingSeed | AccountingSeed integration |
+
+## Key configuration settings
+
+### Sales appointment scheduling
+
+- **`crm_sales_duration_<RecordType>`** — Duration in minutes of a sales appointment for scheduling availability. The default is `120` (two hours).
+- **`crm_sales_window_<RecordType>`** — How many days ahead to show available dates in the Appointment Calendar. The default is `90`.
+
+### Gantt status colors
+
+**`fsm_status_<StatusName>`** — Gantt bar color configuration for each appointment status. The value is a pipe-delimited string in the format:
+
+```
+bgColor|borderColor|textColor|sortOrder
+```
+
+For example, the Scheduled status ships with this default value:
+
+```
+#0176d3|#014486|#ffffff|2
+```
+
+Status keys are global across record types — the same color configuration applies regardless of which record type is selected.
+
+### Field mappings
+
+**`crm_field_map_<RecordType>_NNN`** — Defines a single field mapping from an Opportunity to a Work Order. The value is a pipe-delimited string in the format:
+
+```
+OpportunityField|WorkOrderField|IsActive
+```
+
+For example:
+
+```
+AccountId|AccountId|true
+```
+
+The `NNN` suffix is a zero-padded sequence number (e.g., `000`, `001`) that orders the mappings for a given record type. Set the third segment to `false` to disable a mapping without deleting it.
+
+You can add, edit, or remove mappings visually from the Kestrel Configuration UI, which provides a field picker for both the Opportunity and Work Order objects. When you save, the previous set of mappings for the selected record type is replaced with the updated set and a Metadata API deployment is enqueued.
+
+<Note>
+  Changes are deployed via the Salesforce Metadata API. Allow up to one minute for changes to take effect after saving.
+</Note>
+
+## Global vs. record-type-specific settings
+
+Most settings are record-type-specific. The underlying metadata record's `DeveloperName` is suffixed with the record type developer name (e.g., `crm_sales_duration_Residential`), and the `Record_Type__c` field is set to that developer name.
+
+Some settings can be marked as **global** in the configuration UI. When a setting is saved as global, the same value is written to a metadata record for every record type in your org — so the change applies uniformly regardless of which record type is selected.
+
+FSM status color settings (`fsm_status_*`) are always global. They are stored without a record type suffix and with `Record_Type__c` set to an empty string.
+
+<Warning>
+  Deploying configuration updates locks the org metadata for a brief period. Avoid deploying during peak usage hours.
+</Warning>

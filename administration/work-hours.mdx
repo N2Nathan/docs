@@ -1,0 +1,57 @@
+---
+title: "Work Hours: Define Resource Availability Schedules"
+description: "Work Hours define the weekly schedule for field resources and sales reps. Learn how to create Work Hours and assign them to territory resources."
+---
+
+Work Hours (`kestrel__Work_Hours__c`) define the weekly availability schedule for a Field Resource or User. When assigned to a Territory Assignment, Work Hours determine which time slots appear in the Appointment Calendar and constrain scheduling in the Gantt chart.
+
+## How Work Hours are used
+
+- The **Appointment Calendar** uses Work Hours to generate available time slots for sales reps within a lead's territory.
+- The **Schedule Gantt** uses Work Hours to display visual availability bands for field resources.
+- Work Hours are linked to resources via Territory Assignments. The same Work Hours record can be assigned to multiple resources across multiple territories.
+
+## Creating Work Hours
+
+<Steps>
+  <Step title="Open the Work Hours object">
+    Go to the `kestrel__Work_Hours__c` object or search for **Work Hours** in App Launcher.
+  </Step>
+  <Step title="Create a new Work Hours record">
+    Click **New** and give the schedule a descriptive name (e.g., `Monday–Friday 8am–5pm`). Save the record.
+  </Step>
+  <Step title="Add Work Hours Line records">
+    Create one `kestrel__Work_Hours_Line__c` child record for each day and shift:
+
+    - **`kestrel__Day_of_the_Week__c`** — The day name. Must match an exact picklist value (see below).
+    - **`kestrel__Start_Time__c`** — The start time of the availability window.
+    - **`kestrel__End_Time__c`** — The end time of the availability window.
+  </Step>
+  <Step title="Repeat for each working day">
+    Add one Work Hours Line per working day in the schedule.
+  </Step>
+</Steps>
+
+<Tip>
+  Day of week values must exactly match the picklist values in the `Day_of_the_Week__c` field: `Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, or `Saturday`. Abbreviations are not accepted.
+</Tip>
+
+## Assigning Work Hours to a territory resource
+
+1. Open a Territory Assignment record linked to a Territory and a Field Resource or User.
+2. Set the `kestrel__Work_Hours__c` lookup to the Work Hours schedule you created.
+3. The resource's availability within that territory will now follow the defined schedule.
+
+## Multiple shifts per day
+
+Create multiple Work Hours Line records for the same day to define split shifts — for example, `8:00 AM–12:00 PM` and `1:00 PM–5:00 PM`. Kestrel generates appointment slots for each window independently.
+
+## Key objects and fields
+
+| Object / Field | Description |
+|----------------|-------------|
+| `kestrel__Work_Hours__c` | The schedule name and container record |
+| `kestrel__Work_Hours_Line__c.kestrel__Work_Hours__c` | Master-detail relationship back to the parent Work Hours record |
+| `kestrel__Work_Hours_Line__c.kestrel__Day_of_the_Week__c` | Day of week (restricted picklist — must match exact value) |
+| `kestrel__Work_Hours_Line__c.kestrel__Start_Time__c` | Start of the availability window (Time field, required) |
+| `kestrel__Work_Hours_Line__c.kestrel__End_Time__c` | End of the availability window (Time field, required) |

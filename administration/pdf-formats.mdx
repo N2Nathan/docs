@@ -1,0 +1,52 @@
+---
+title: "PDF Formats: Configure Quote and Contract Templates"
+description: "PDF Formats link Visualforce page templates to quotes and contracts in Kestrel. Set up and manage PDF Format records to control E-Sign and quote PDF rendering."
+---
+
+PDF Formats (`kestrel__PDF_Format__c`) define which Visualforce page is used to render a quote or contract as a PDF. You select a PDF Format when sending a quote for e-signature or generating a quote PDF preview.
+
+## How PDF Formats work
+
+- Each PDF Format record stores the API name of a Visualforce page in the **`kestrel__Visualforce_Page_Name__c`** field.
+- When Kestrel renders a quote PDF, it calls that Visualforce page with the Quote's ID as a parameter.
+- The Visualforce page is responsible for the document layout — including logo placement, line items, terms and conditions, and any other formatting.
+- A Quote can have a default PDF Format assigned via the `kestrel__PDF_Format__c` lookup on the Quote record. When you initiate E-Sign from that Quote, the associated PDF Format is pre-selected.
+
+## Creating a PDF Format
+
+<Steps>
+  <Step title="Create a Visualforce page">
+    Create a Visualforce page in your Salesforce org that renders your quote or contract layout. The page must accept an `id` URL parameter for the Quote record ID.
+  </Step>
+  <Step title="Open the PDF Formats object">
+    Navigate to the `kestrel__PDF_Format__c` object in Salesforce.
+  </Step>
+  <Step title="Create a new PDF Format record">
+    Click **New** and fill in the following fields:
+
+    - **Name** — A descriptive name for the format (e.g., `Standard Residential Quote`).
+    - **Visualforce Page Name** (`kestrel__Visualforce_Page_Name__c`) — The API name of your Visualforce page, without the `/apex/` prefix.
+  </Step>
+  <Step title="Save the record">
+    Save the PDF Format record. It is now available for selection when initiating an E-Sign transaction or generating a quote PDF.
+  </Step>
+  <Step title="Assign to a Quote (optional)">
+    Open a Quote record and set the `kestrel__PDF_Format__c` lookup to this PDF Format to pre-select it for E-Sign.
+  </Step>
+</Steps>
+
+<Note>
+  Your Visualforce page must be accessible to the running user's profile for PDF rendering to work. Verify page-level security in Salesforce Setup.
+</Note>
+
+<Tip>
+  Test your Visualforce page by appending `?id=<QuoteId>` to the page URL before using it in a PDF Format record.
+</Tip>
+
+## Logo in PDF
+
+The `kestrel__PDF_Format__c` object includes a **Company Logo** (`kestrel__Company_Logo__c`) field for uploading the logo used in rendered PDFs. Once a logo is uploaded, a **Logo Distribution URL** (`kestrel__Logo_Distribution_Url__c`) is populated automatically with a public URL for the image. Your Visualforce page template can reference this URL to embed the logo in the rendered document.
+
+## Default PDF Format on Quote
+
+Assign a PDF Format directly on a Quote record using the `kestrel__PDF_Format__c` lookup. When you initiate an E-Sign transaction from that Quote, the associated PDF Format is pre-selected, saving you from choosing it manually each time.

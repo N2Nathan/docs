@@ -1,0 +1,58 @@
+---
+title: "Connect the Kestrel Mobile App to Your Salesforce Org"
+description: "The Kestrel Mobile App uses OAuth 2.0 with PKCE to authenticate against your Salesforce org. Learn how to log in, switch orgs, and handle session expiry."
+---
+
+The Kestrel Mobile App authenticates with your Salesforce org using the OAuth 2.0 Authorization Code flow with PKCE (Proof Key for Code Exchange). No passwords are stored on the device — authentication happens through Salesforce's secure login page in your device's browser.
+
+## Logging in
+
+<Steps>
+  <Step title="Open the Kestrel Mobile App">
+    Launch the app on your Android or iOS device.
+  </Step>
+  <Step title="Enter your org domain">
+    On the login screen, enter your Salesforce org domain if you are not using the standard production login URL. For example, enter `mycompany` to connect to `https://mycompany.my.salesforce.com`, or enter a full URL like `https://mycompany.sandbox.my.salesforce.com` for a sandbox. Leave the field blank to use the default production login URL.
+  </Step>
+  <Step title="Tap Log In">
+    The app opens Salesforce's login page in your device's browser.
+  </Step>
+  <Step title="Authenticate with Salesforce">
+    Enter your Salesforce username and password, or use SSO if it is configured for your org.
+  </Step>
+  <Step title="Authorize the app">
+    When prompted, authorize the Kestrel app to access your Salesforce data.
+  </Step>
+  <Step title="Return to the app">
+    You are redirected back to the Kestrel Mobile App and logged in.
+  </Step>
+</Steps>
+
+## Supported login URLs
+
+| Environment | URL |
+|---|---|
+| Production | `https://login.salesforce.com` (default) |
+| Sandbox | `https://test.salesforce.com` |
+| Custom domain | Enter the subdomain only (e.g., `mycompany`) and the app constructs `https://mycompany.my.salesforce.com` automatically |
+
+## Session management
+
+Your access token and refresh token are stored securely in your device's encrypted storage. The app manages your session automatically:
+
+- If your access token expires, the app silently refreshes it using your refresh token. You are not prompted to log in again.
+- If the refresh token is revoked — for example, if a Salesforce admin revokes your session — you will be prompted to log in again.
+
+## Logging out
+
+To log out, go to your profile or settings within the app and tap **Log Out**. This removes your stored tokens from the device.
+
+## Salesforce Connected App
+
+The app authenticates using a Salesforce Connected App that is included with the Kestrel managed package. No additional Connected App setup is required for standard installations.
+
+- Redirect URI registered in the Connected App: `sfieldservice://oauth/callback`
+
+<Note>
+  If your Salesforce org enforces IP restrictions or login hours, ensure that mobile devices are permitted to connect or that the Connected App is configured to bypass IP restrictions.
+</Note>
